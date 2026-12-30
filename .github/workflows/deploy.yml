@@ -1,0 +1,101 @@
+name: Build and deploy
+
+on:
+  schedule:
+    - cron: "40 18 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      deploy: ${{ steps.diff.outputs.deploy }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: Tupandactyl/vertapedia
+          path: source
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r source/requirements.txt
+      - name: Editors' sheets and names
+        working-directory: source
+        env:
+          PYTHONHASHSEED: "0"
+        run: |
+          python scripts/fetch_sheets.py
+          python scripts/import_names.py
+      - name: Cover photos chosen by the editors
+        working-directory: source
+        continue-on-error: true
+        run: python scripts/cover_picks.py pull
+      - name: Build the source site
+        working-directory: source
+        run: |
+          python scripts/build_site.py
+          python scripts/build_phylo.py
+      - name: Build the English edition
+        run: |
+          cp digest.txt old.txt 2>/dev/null || true
+          python build.py source/site out
+      - name: Check scripts
+        run: |
+          for f in out/*.js; do node --check "$f"; done
+          python - <<'PY'
+          import re, subprocess
+          for p in ("index.html", "find.html", "region.html", "random.html", "fam/Alcedinidae.html"):
+              t = open("out/" + p, encoding="utf-8").read()
+              for s in re.findall(r"<script>(.*?)</script>", t, re.S):
+                  open("t.js", "w", encoding="utf-8").write(s)
+                  subprocess.run(["node", "--check", "t.js"], check=True)
+          PY
+      - id: diff
+        run: |
+          if [ "${{ github.event_name }}" = schedule ] && cmp -s digest.txt old.txt; then echo deploy=false; else echo deploy=true; fi >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.diff.outputs.deploy == 'true'
+        with:
+          path: out
+      - uses: actions/upload-artifact@v4
+        if: steps.diff.outputs.deploy == 'true'
+        with:
+          name: digest
+          path: digest.txt
+          retention-days: 1
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.deploy == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: digest
+      - name: Record what was published
+        run: |
+          git add digest.txt
+          git diff --cached --quiet && exit 0
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Published $(date -u +%F)"
+          git pull -q --rebase && git push -q
