@@ -10,7 +10,8 @@ S["head"] = {
     '<link rel="stylesheet" href="comments.css">\n': "", '<link rel="preconnect" href="https://api.vertapedia.org" crossorigin>\n': "",
     "세계 척추동물 온라인 사전": "Vertebrates of the World"}
 S["misc"] = {"무작위 종 문서를 여는 중입니다.": "Opening a random species…", "이름 찾기 · 분류군": "Browse taxa", "Random species를 여는 중입니다.": "Opening a random species…"}
-S["theme"] = {"◐ 자동": "◐ Auto", "☀ 밝게": "☀ Light", "☾ 어둡게": "☾ Dark", '"화면 모드: "': '"Theme: "', " (누르면 바뀜)": " (click to change)",
+S["theme"] = {'{ url: "https://en.vertapedia.org/", lang: "en", label: "English", title: "영문판으로 보기 (English)" }': '{ url: "https://vertapedia.org/", lang: "ko", label: "\\uD55C\\uAD6D\\uC5B4", title: "Korean edition" }',
+              "◐ 자동": "◐ Auto", "☀ 밝게": "☀ Light", "☾ 어둡게": "☾ Dark", '"화면 모드: "': '"Theme: "', " (누르면 바뀜)": " (click to change)",
               '"대표 사진 고르기 (관리자)"': '""', '"대표 사진"': '""'}
 S["tree"] = {**RANK_JS, ' title="모식종: ': ' title="Type species: ', 'title="사진 있음"': 'title="Has photos"', "펼치기": "Expand", '"접기"': '"Collapse"',
              "끌어서 너비 조절 · 두 번 누르면 처음 너비로": "Drag to resize, double-click to reset", "분류군 창 너비": "Panel width", 'aria-label="분류군 보기"': 'aria-label="View"',
