@@ -107,3 +107,10 @@ S["sp"] = {
     'crumb=[d.group===': 'nm=x=>x?`${/^[A-Z][a-z]+(idae|inae|oidea|formes)$/.test(x.sci)||x===d.order||x===d.suborder?esc(x.sci):`<i>${esc(x.sci)}</i>`}`:"",crumb=[d.group===',
     "const famLink=d.family&&d.family.name!==undefined?`<a href=\"fam/${encodeURIComponent(d.family.sci)}.html\">${nm(d.family)}</a>`:d.family?nm(d.family):null;": "const famLink=d.family?`<a href=\"fam/${encodeURIComponent(d.family.sci)}.html\">${esc(d.family.sci)}</a>`:null;",
     "`<h1 class=\"en\">${esc(d.en||d.sci)}</h1>`": "`<h1><i>${esc(d.sci)}</i></h1>`"}
+
+# 공룡·익룡(속 문서)은 한국어판에만 있다: 링크와 검색 목록을 뺀다
+S["index"]['        <a href="fossil.html">공룡·익룡</a>\n'] = ""
+S["find"]['<a href="fossil.html">공룡·익룡</a>'] = ""
+S["find"][",translit:'학명 한글 표기'"] = ""
+S["find"][",getJ('data/fossil.min.json').catch(()=>[])"] = ",[]"
+S["suggest"][', get("data/fossil.min.json").catch(function () { return []; })'] = ", []"
