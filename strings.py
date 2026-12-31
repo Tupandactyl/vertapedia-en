@@ -1,5 +1,5 @@
 """한국어 화면 문구 → 영어. 긴 것부터 바꾼다."""
-RANK_JS = {'o: "목"': 'o: "Order"', 'u: "아목"': 'u: "Suborder"', 'p: "상과"': 'p: "Superfamily"', 'f: "과"': 'f: "Family"', 's: "아과"': 's: "Subfamily"',
+RANK_JS = {'o: "목"': 'o: "Order"', 'u: "아목"': 'u: "Suborder"', 'i: "하목"': 'i: "Infraorder"', 'v: "소목"': 'v: "Parvorder"', 'p: "상과"': 'p: "Superfamily"', 'f: "과"': 'f: "Family"', 's: "아과"': 's: "Subfamily"',
            'sf: "아과"': 'sf: "Subfamily"', 'g: "속"': 'g: "Genus"', 'h: "아속"': 'h: "Subgenus"', 'sp: "종"': 'sp: "Species"', 's: "종"': 's: "Species"',
            'A: "조류"': 'A: "Birds"', 'R: "파충류"': 'R: "Reptiles"', 'X: "파충류(조류 포함)"': 'X: "Reptiles (incl. birds)"'}
 S = {}
