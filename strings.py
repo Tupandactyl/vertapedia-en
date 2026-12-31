@@ -109,7 +109,6 @@ S["sp"] = {
     "`<h1 class=\"en\">${esc(d.en||d.sci)}</h1>`": "`<h1><i>${esc(d.sci)}</i></h1>`"}
 
 # 공룡·익룡(속 문서)은 한국어판에만 있다: 링크와 검색 목록을 뺀다
-S["index"]['        <a href="fossil.html">공룡·익룡</a>\n'] = ""
 S["find"]['<a href="fossil.html">공룡·익룡</a>'] = ""
 S["find"][",translit:'학명 한글 표기'"] = ""
 S["find"][",getJ('data/fossil.min.json').catch(()=>[])"] = ",[]"
