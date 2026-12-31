@@ -110,6 +110,7 @@ S["sp"] = {
 
 # 공룡·익룡(속 문서)은 한국어판에만 있다: 링크와 검색 목록을 뺀다
 S["find"]['<a href="fossil.html">공룡·익룡</a>'] = ""
-S["find"][",translit:'학명 한글 표기'"] = ""
+_st = next(k for k in S["find"] if k.startswith("const ST={kos"))
+S["find"][_st.replace("};", ",translit:'학명 한글 표기'};")] = "const ST={};"
 S["find"][",getJ('data/fossil.min.json').catch(()=>[])"] = ",[]"
 S["suggest"][', get("data/fossil.min.json").catch(function () { return []; })'] = ", []"
