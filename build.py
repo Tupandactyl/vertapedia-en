@@ -10,7 +10,7 @@ OUT = Path(sys.argv[2] if len(sys.argv) > 2 else "out").resolve()
 os.environ["VP_SITE"] = str(SRC)
 
 COPY = """icon16.svg icon32.svg logo.svg logo-light.svg logo-dark.svg og.png app-192.png app-512.png app-mask-512.png app-touch-180.png
-sp.css vp.css tree.css""".split()
+sp.css vp.css tree.css google504176d259e0394f.html""".split()  # google…: Search Console ownership file, keep
 MAKE = """index.html find.html region.html random.html 404.html manifest.webmanifest sp.js tree.js suggest.js phylo.js theme.js data/regions.json data/tree.json
 data/names.min.json data/random.json data/world.json data/phylo_A.json data/phylo_R.json data/phylo_X.json""".split()
 HAN = re.compile("[가-힣]")
